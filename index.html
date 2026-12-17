@@ -11,27 +11,13 @@
 <meta property="og:url" content="https://alejoortga.com/">
 <meta property="og:title" content="Alejandro Ortega — Apps para iPhone">
 <meta property="og:description" content="Apps para iPhone desde Bogotá: PicPoint, Manifesto y LIRVI.">
-<meta name="theme-color" content="#e9e8e3">
+<meta name="theme-color" content="#faf8f1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;900&family=DM+Mono:wght@400;500&family=Pixelify+Sans:wght@400&display=swap">
-<link rel="stylesheet" href="home-5.css">
+<link rel="stylesheet" href="home-6.css">
 </head>
 <body>
 
-<!-- Mira: líneas de coordenadas que siguen al cursor -->
-<div class="mira" aria-hidden="true">
-  <i class="mira-x"></i><i class="mira-y"></i>
-  <b class="mira-dato" id="miraDato">X 0000 · Y 0000</b>
-</div>
-
-<!-- Vista previa flotante de las apps -->
-<div class="vista" id="vista" aria-hidden="true"><img alt="" src=""></div>
-
-<!-- ============ Barra HUD ============ -->
 <header class="hud">
   <a class="hud-marca" href="#top">
     <span class="hud-punto"></span>
@@ -54,102 +40,20 @@
 
 <!-- ============ Portada ============ -->
 <section class="hero">
-  <canvas class="campo" id="campo" aria-hidden="true"></canvas>
-
-  <i class="marca m-tl" aria-hidden="true"></i><i class="marca m-tr" aria-hidden="true"></i>
-  <i class="marca m-bl" aria-hidden="true"></i><i class="marca m-br" aria-hidden="true"></i>
-
-  <div class="sol" id="sol" aria-hidden="true"></div>
-
-  <p class="hero-etq">
-    <span>N°001</span>
-    
-  </p>
-
-  <h1 class="mega" aria-label="Alejandro Ortega">
-    <span class="mega-peq">ALEJANDRO</span>
-    <span class="mega-gr">ORTEGA</span>
+  <div>
+    <p class="tag" data-es="Desarrollador iOS · Bogotá, CO" data-en="iOS developer · Bogotá, CO">Desarrollador iOS · Bogotá, CO</p>
+    <h1 class="mega" aria-label="Alejandro Ortega">
+    <span class="mega-peq">Alejandro</span>
+    <span class="mega-gr">Ortega</span>
   </h1>
-
-  <p class="tate" aria-hidden="true" data-es="Apps, con cuidado." data-en="Apps, with care.">Apps, con cuidado.</p>
 
   <div class="hero-pie">
     <p class="lema" data-es="Apps que ayudan a recordar, visualizar y avanzar. Hechas a mano, sin recopilar tus datos."
        data-en="Apps that help you remember, visualize, and move forward. Handmade, without collecting your data.">Apps que ayudan a recordar, visualizar y avanzar. Hechas a mano, sin recopilar tus datos.</p>
     <a class="bajar" href="#obra"><span data-es="Ver las apps" data-en="See the apps">Ver las apps</span> <b>↓</b></a>
   </div>
-</section>
-
-<!-- ============ Datos ============ -->
-<section class="datos" aria-label="Datos">
-  <dl>
-    <div><dt><span data-es="Ubicación" data-en="Location">Ubicación</span></dt><dd>BOGOTÁ, CO<small>4.7110°N 74.0721°W</small></dd></div>
-    <div><dt><span data-es="Apps" data-en="Apps">Apps</span></dt><dd class="num">03<small data-es="2 publicadas · 1 en camino" data-en="2 live · 1 on the way">2 publicadas · 1 en camino</small></dd></div>
-    <div><dt><span data-es="Plataforma" data-en="Platform">Plataforma</span></dt><dd>iOS · iPadOS<small data-es="Apps nativas" data-en="Native apps">Apps nativas</small></dd></div>
-    <div><dt><span data-es="Datos recopilados" data-en="Data collected">Datos recopilados</span></dt><dd class="num rojo">0<small data-es="Tu información es tuya" data-en="Your information is yours">Tu información es tuya</small></dd></div>
-  </dl>
-</section>
-
-<!-- ============ Índice de apps ============ -->
-<section class="obra" id="obra">
-  <header class="sec-cab">
-    <span class="sec-n">§01</span>
-    <h2><span data-es="Apps" data-en="Apps">Apps</span></h2>
-    <span class="sec-nota" data-es="Pasa el cursor sobre cada fila" data-en="Hover over each row">Pasa el cursor sobre cada fila</span>
-  </header>
-
-  <ol class="indice">
-    <li>
-      <a class="fila" href="https://apps.apple.com/co/app/picpoint-save-find-nearby/id6474586111" target="_blank" rel="noopener" data-img="img/picpoint-1.jpg">
-        <span class="f-n">01</span>
-        <span class="f-nom">PicPoint</span>
-        <span class="f-cat" data-es="Utilidades" data-en="Utilities">Utilidades</span>
-        <span class="f-desc" data-es="Guarda productos y lugares con fotos y pines en el mapa. Vuelve a encontrarlos cuando estés cerca."
-              data-en="Save products and places with photos and map pins. Find them again when you're nearby.">Guarda productos y lugares con fotos y pines en el mapa. Vuelve a encontrarlos cuando estés cerca.</span>
-        <span class="f-go">↗</span>
-        <img class="f-img" src="img/picpoint-1.jpg" alt="PicPoint" loading="lazy">
-      </a>
-    </li>
-    <li>
-      <a class="fila" href="https://apps.apple.com/co/app/manifesto-vision-board-goals/id6756685162" target="_blank" rel="noopener" data-img="img/manifesto-1.jpg">
-        <span class="f-n">02</span>
-        <span class="f-nom">Manifesto</span>
-        <span class="f-cat" data-es="Estilo de vida" data-en="Lifestyle">Estilo de vida</span>
-        <span class="f-desc" data-es="Tableros de visión con plantillas, stickers y texto. Tus metas, cerca y a la vista."
-              data-en="Vision boards with templates, stickers, and text. Your goals, close and in sight.">Tableros de visión con plantillas, stickers y texto. Tus metas, cerca y a la vista.</span>
-        <span class="f-go">↗</span>
-        <img class="f-img" src="img/manifesto-1.jpg" alt="Manifesto" loading="lazy">
-      </a>
-    </li>
-    <li>
-      <a class="fila" href="/LIRVI/" data-img="LIRVI/inicio-es.jpg">
-        <span class="f-n">03</span>
-        <span class="f-nom">LIRVI</span>
-        <span class="f-cat" data-es="Próximamente" data-en="Coming soon">Próximamente</span>
-        <span class="f-desc" data-es="Tu siguiente paso, con calma. Tareas, notas, documentos y enfoque para avanzar a tu ritmo." data-en="Your next step, with ease. Tasks, notes, documents and focus to move at your own pace.">Tu siguiente paso, con calma. Tareas, notas, documentos y enfoque para avanzar a tu ritmo.</span>
-        <span class="f-go">↗</span>
-        <img class="f-img" src="LIRVI/inicio-es.jpg" alt="LIRVI" loading="lazy">
-      </a>
-    </li>
-  </ol>
-</section>
-
-<!-- ============ Cinta ============ -->
-<div class="cinta" aria-hidden="true">
-  <div class="cinta-pista">
-    <span>PICPOINT <b>◼</b> MANIFESTO <b>◼</b> LIRVI <b>◼</b> BOGOTÁ <b>◼</b> IPHONE <b>◼</b> PICPOINT <b>◼</b> MANIFESTO <b>◼</b> LIRVI <b>◼</b> BOGOTÁ <b>◼</b> IPHONE <b>◼</b> </span>
-    <span>PICPOINT <b>◼</b> MANIFESTO <b>◼</b> LIRVI <b>◼</b> BOGOTÁ <b>◼</b> IPHONE <b>◼</b> PICPOINT <b>◼</b> MANIFESTO <b>◼</b> LIRVI <b>◼</b> BOGOTÁ <b>◼</b> IPHONE <b>◼</b> </span>
   </div>
-</div>
-
-<!-- ============ Lámina ============ -->
-<section class="lamina" id="lamina">
-  <header class="sec-cab">
-    <span class="sec-n">§02</span>
-    <h2><span data-es="Lámina" data-en="Plate">Lámina</span></h2>
-    <span class="sec-nota" data-es="Mueve el cursor: la estrella te mira" data-en="Move your cursor: the star is watching">Mueve el cursor: la estrella te mira</span>
-  </header>
-  <figure class="lamina-fig">
+  <div class="lamina" id="lamina"><figure class="lamina-fig">
     <svg class="lamina-svg" viewBox="0 0 1200 900" role="img" aria-label="Lámina decorativa: estrella con un ojo, sol y luna con rostro, barcos y olas, dentro de un marco ornamental">
   <defs>
     <pattern id="borde" width="90" height="90" patternUnits="userSpaceOnUse">
@@ -229,19 +133,67 @@
       <span data-es="Apps pequeñas, guiadas por las estrellas." data-en="Small apps, guided by the stars.">Apps pequeñas, guiadas por las estrellas.</span>
       <span>Bogotá · MMXXVI</span>
     </figcaption>
-  </figure>
+  </figure></div>
 </section>
 
-<!-- ============ Sobre mí ============ -->
+<section class="obra" id="obra">
+  <header class="sec-cab">
+    <span class="sec-n">01</span>
+    <h2><span data-es="Apps" data-en="Apps">Apps</span></h2>
+    </header>
+
+  <ol class="indice">
+    <li>
+      <a class="fila" href="https://apps.apple.com/co/app/picpoint-save-find-nearby/id6474586111" target="_blank" rel="noopener" data-img="img/picpoint-1.jpg">
+        <img class="icon" src="img/picpoint-icon.jpg" alt="">
+        <span class="f-nom">PicPoint</span>
+        <span class="f-cat" data-es="Utilidades" data-en="Utilities">Utilidades</span>
+        <span class="f-desc" data-es="Guarda productos y lugares con fotos y pines en el mapa. Vuelve a encontrarlos cuando estés cerca."
+              data-en="Save products and places with photos and map pins. Find them again when you're nearby.">Guarda productos y lugares con fotos y pines en el mapa. Vuelve a encontrarlos cuando estés cerca.</span>
+        <span class="f-go">↗</span>
+        <span class="preview"><img class="f-img" src="img/picpoint-1.jpg" alt="PicPoint" loading="lazy"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fila" href="https://apps.apple.com/co/app/manifesto-vision-board-goals/id6756685162" target="_blank" rel="noopener" data-img="img/manifesto-1.jpg">
+        <img class="icon" src="img/manifesto-icon.jpg" alt="">
+        <span class="f-nom">Manifesto</span>
+        <span class="f-cat" data-es="Estilo de vida" data-en="Lifestyle">Estilo de vida</span>
+        <span class="f-desc" data-es="Tableros de visión con plantillas, stickers y texto. Tus metas, cerca y a la vista."
+              data-en="Vision boards with templates, stickers, and text. Your goals, close and in sight.">Tableros de visión con plantillas, stickers y texto. Tus metas, cerca y a la vista.</span>
+        <span class="f-go">↗</span>
+        <span class="preview"><img class="f-img" src="img/manifesto-1.jpg" alt="Manifesto" loading="lazy"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fila" href="/LIRVI/" data-img="LIRVI/inicio-es.jpg">
+        <img class="icon" src="LIRVI/icon.png" alt="">
+        <span class="f-nom">LIRVI</span>
+        <span class="f-cat" data-es="Próximamente" data-en="Coming soon">Próximamente</span>
+        <span class="f-desc" data-es="Tu siguiente paso, con calma. Tareas, notas, documentos y enfoque para avanzar a tu ritmo." data-en="Your next step, with ease. Tasks, notes, documents and focus to move at your own pace.">Tu siguiente paso, con calma. Tareas, notas, documentos y enfoque para avanzar a tu ritmo.</span>
+        <span class="f-go">↗</span>
+        <span class="preview"><img class="f-img" src="LIRVI/inicio-es.jpg" alt="LIRVI" loading="lazy"></span>
+      </a>
+    </li>
+  </ol>
+</section>
+
+<section class="datos" aria-label="Datos">
+  <dl>
+    <div><dt><span data-es="Ubicación" data-en="Location">Ubicación</span></dt><dd>BOGOTÁ, CO<small>4.7110°N 74.0721°W</small></dd></div>
+    <div><dt><span data-es="Apps" data-en="Apps">Apps</span></dt><dd class="num">03<small data-es="2 publicadas · 1 en camino" data-en="2 live · 1 on the way">2 publicadas · 1 en camino</small></dd></div>
+    <div><dt><span data-es="Plataforma" data-en="Platform">Plataforma</span></dt><dd>iOS · iPadOS<small data-es="Apps nativas" data-en="Native apps">Apps nativas</small></dd></div>
+    <div><dt><span data-es="Datos recopilados" data-en="Data collected">Datos recopilados</span></dt><dd class="num rojo">0<small data-es="Tu información es tuya" data-en="Your information is yours">Tu información es tuya</small></dd></div>
+  </dl>
+</section>
+
 <section class="sobre" id="sobre">
   <header class="sec-cab">
-    <span class="sec-n">§03</span>
+    <span class="sec-n">02</span>
     <h2><span data-es="Sobre mí" data-en="About">Sobre mí</span></h2>
   </header>
 
   <div class="sobre-cuerpo">
-    <p class="tate tate-gr" aria-hidden="true" data-es="Con cuidado." data-en="With care.">Con cuidado.</p>
-
     <div class="sobre-texto">
       <p class="grande" data-es="Soy Alejandro Ortega. Construyo apps para iPhone desde Bogotá, Colombia."
          data-en="I'm Alejandro Ortega. I build iPhone apps from Bogotá, Colombia.">Soy Alejandro Ortega. Construyo apps para iPhone desde Bogotá, Colombia.</p>
@@ -257,7 +209,7 @@
 <!-- ============ Contacto ============ -->
 <section class="contacto" id="contacto">
   <header class="sec-cab">
-    <span class="sec-n">§04</span>
+    <span class="sec-n">03</span>
     <h2><span data-es="Contacto" data-en="Contact">Contacto</span></h2>
   </header>
   <a class="correo" href="mailto:calejo.ortega@gmail.com">calejo.ortega<wbr>@gmail.com <b>↗</b></a>
@@ -273,9 +225,9 @@
 <footer class="pie">
   <span>© <span id="anio">2026</span> ALEJANDRO ORTEGA</span>
   <span>BOGOTÁ, COLOMBIA</span>
-  <span id="coord">—</span>
+  <span id="coord">4.7110°N 74.0721°W</span>
 </footer>
 
-<script src="home-5.js"></script>
+<script src="home-6.js"></script>
 </body>
 </html>
