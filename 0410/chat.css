@@ -101,3 +101,63 @@ img { display: block; max-width: 100%; max-height: 320px; border-radius: 10px; m
 #attachment { margin: 0 0 8px 50px; color: #52627a; font-size: .8rem; overflow-wrap: anywhere }
 
 .composer textarea { resize: none }
+
+/* Conversation layout */
+.in-conversation { background: #edf0f7 }
+.in-conversation main { width: min(100% - 48px, 740px); margin-top: 20px }
+#chat { height: min(830px, calc(100dvh - 108px)); border-color: #e1e2ed }
+.thread-header { padding-block: 17px; border-color: #ececf4 }
+#peer-emoji, .message-avatar { background: #f0eaff; border-radius: 50% }
+.peer h1 { font-size: 1.25rem; color: #27213e }
+.settings summary { color: #5241ac }
+.thread-body { background: #fff; padding-block: 20px }
+#messages { gap: 12px }
+.message {
+  position: relative;
+  margin-left: 36px;
+  border-radius: 6px 18px 18px 18px;
+  background: #f0f1f6;
+  color: #28243d;
+  max-width: min(calc(100% - 46px), 450px);
+  padding: 10px 14px;
+}
+.message-avatar {
+  position: absolute; top: 0; left: -36px; display: grid; place-items: center;
+  width: 28px; height: 28px; font-size: .9rem;
+}
+.message.mine { margin-left: 24px; background: #6653c8; color: white; border-radius: 18px 6px 18px 18px }
+.message time { text-align: left }
+.message.mine time { text-align: right; color: #f3eeff }
+#send { background: #f7f7fb; padding-block: 11px; border-color: #ececf4 }
+.composer { grid-template-columns: minmax(0, 1fr) 48px; grid-template-rows: auto auto; gap: 2px 12px }
+.composer textarea {
+  grid-area: 1 / 1; width: 100%; border: 0; background: transparent;
+  border-radius: 8px; padding: 8px 4px; min-height: 44px;
+}
+.attach {
+  grid-area: 2 / 1; justify-self: start; display: inline-flex; gap: 4px;
+  width: auto; height: 32px; padding: 0 8px; background: #eeeaf9;
+  border-radius: 10px; font-size: .8rem; color: #4d3e92;
+}
+.attach span:first-child { font-size: 1.1rem }
+.composer button {
+  grid-area: 1 / 2 / 3 / 3; align-self: center; width: 48px; height: 48px;
+  border-radius: 16px; background: #6653c8; box-shadow: 0 4px 10px #5142a637;
+}
+.composer button:hover { background: #5342ae }
+#attachment { margin-left: 4px }
+.in-conversation #status:empty { display: none }
+@media (max-width: 600px) {
+  .in-conversation main { width: 100%; margin: 0 }
+  .in-conversation header { display: none }
+  #chat {
+    height: 100dvh; min-height: 0; margin: 0; border: 0; border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+  }
+  #send { padding-bottom: max(12px, env(safe-area-inset-bottom)) }
+  .in-conversation #status:not(:empty) {
+    position: fixed; z-index: 2; bottom: 104px; left: 12px; right: 12px;
+    margin: 0; padding: 8px 12px; background: white; border-radius: 12px;
+    box-shadow: 0 3px 18px #0002;
+  }
+}

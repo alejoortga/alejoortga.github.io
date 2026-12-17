@@ -59,6 +59,7 @@ function submit(form, handler, errorText) {
 async function openChat() {
   get('access').hidden = true;
   get('chat').hidden = false;
+  document.body.classList.add('in-conversation');
   get('emoji').value = profile.emoji;
   await load();
   polling = setInterval(() => load().catch(() => {
@@ -131,6 +132,13 @@ async function load(older = false) {
     item.className = 'message';
     item.setAttribute('aria-label', row.sender === profile.id ? 'Tu mensaje' : (member?.name || 'Mensaje recibido'));
     item.classList.toggle('mine', row.sender === profile.id);
+    if (row.sender !== profile.id) {
+      const avatar = document.createElement('span');
+      avatar.className = 'message-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = member?.emoji || '💬';
+      item.append(avatar);
+    }
     const meta = document.createElement('time');
     meta.dateTime = row.created_at;
     meta.textContent = time.format(timestamp);

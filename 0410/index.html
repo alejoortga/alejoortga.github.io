@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>0410 · Chat privado</title>
-<link rel="stylesheet" href="./chat.css?v=3">
+<link rel="stylesheet" href="./chat.css?v=4">
 <main>
 <header><a href="/">Alejandro Ortega</a><strong>0410</strong></header>
 <section id="access">
@@ -29,13 +29,13 @@
 <form id="send">
   <p id="attachment" hidden></p>
   <div class="composer">
-    <label class="attach" title="Adjuntar imagen"><span aria-hidden="true">＋</span><input name="photo" type="file" aria-label="Adjuntar imagen" accept="image/jpeg,image/png,image/webp"></label>
+    <label class="attach" title="Adjuntar imagen"><span aria-hidden="true">＋</span><span>Imagen</span><input name="photo" type="file" aria-label="Adjuntar imagen" accept="image/jpeg,image/png,image/webp"></label>
     <textarea name="body" maxlength="2000" rows="1" aria-label="Mensaje" placeholder="Escribe un mensaje…"></textarea>
-    <button aria-label="Enviar mensaje" title="Enviar mensaje">↑</button>
+    <button aria-label="Enviar mensaje" title="Enviar mensaje">→</button>
   </div>
 </form>
 </section>
 <p id="status" role="status"></p>
 </main>
-<script type="module" src="./chat.js?v=3"></script>
+<script type="module" src="./chat.js?v=4"></script>
 </html>
