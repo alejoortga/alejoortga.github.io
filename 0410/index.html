@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>0410 · Chat privado</title>
-<link rel="stylesheet" href="./chat.css?v=2">
+<link rel="stylesheet" href="./chat.css?v=3">
 <main>
 <header><a href="/">Alejandro Ortega</a><strong>0410</strong></header>
 <section id="access">
@@ -18,16 +18,24 @@
 <button>Activar mi acceso</button></form>
 </section>
 <section id="chat" hidden>
-<div class="controls"><label>Tu emoji <select id="emoji"><option>🌙</option><option>☀️</option><option>🌿</option><option>✨</option><option>🐈</option><option>🪐</option><option>💜</option><option>🦊</option></select></label><button id="exit" type="button">Salir</button></div>
-<h1>Conversación</h1>
-<button id="older" hidden>Ver mensajes anteriores</button>
-<ol id="messages" aria-label="Mensajes"></ol>
+<div class="thread-header">
+  <div class="peer"><span id="peer-emoji" aria-hidden="true">💬</span><div><h1 id="peer-name">Conversación</h1><p>Chat privado</p></div></div>
+  <details class="settings"><summary>Ajustes</summary><div class="settings-panel"><label>Tu emoji <select id="emoji"><option>🌙</option><option>☀️</option><option>🌿</option><option>✨</option><option>🐈</option><option>🪐</option><option>💜</option><option>🦊</option></select></label><button id="exit" type="button">Cerrar sesión</button></div></details>
+</div>
+<div class="thread-body">
+  <button id="older" hidden>Ver mensajes anteriores</button>
+  <ol id="messages" aria-label="Mensajes"></ol>
+</div>
 <form id="send">
-<label>Mensaje <textarea name="body" maxlength="2000" rows="2"></textarea></label>
-<label>Adjuntar imagen <input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<button>Enviar</button></form>
+  <p id="attachment" hidden></p>
+  <div class="composer">
+    <label class="attach" title="Adjuntar imagen"><span aria-hidden="true">＋</span><input name="photo" type="file" aria-label="Adjuntar imagen" accept="image/jpeg,image/png,image/webp"></label>
+    <textarea name="body" maxlength="2000" rows="1" aria-label="Mensaje" placeholder="Escribe un mensaje…"></textarea>
+    <button aria-label="Enviar mensaje" title="Enviar mensaje">↑</button>
+  </div>
+</form>
 </section>
 <p id="status" role="status"></p>
 </main>
-<script type="module" src="./chat.js"></script>
+<script type="module" src="./chat.js?v=3"></script>
 </html>

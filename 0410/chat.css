@@ -45,3 +45,59 @@ img { display: block; max-width: 100%; max-height: 320px; border-radius: 10px; m
 #send button { justify-self: end; padding-inline: 1.5rem }
 #status { min-height: 1.5em; color: #6c3434; padding-inline: 4px }
 @media (max-width: 480px) { main { margin-top: 16px } section { border-radius: 21px } }
+
+#chat {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: min(740px, calc(100dvh - 140px));
+  min-height: 350px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 1px solid #e3e8ef;
+  overflow: hidden;
+}
+.thread-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e5ebf2;
+  padding: 14px clamp(14px, 4vw, 24px);
+}
+.peer { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.peer > div { min-width: 0 }
+#peer-emoji {
+  display: grid; place-items: center; flex: 0 0 46px; height: 46px;
+  background: #e8f3ff; border-radius: 16px; font-size: 21px;
+}
+.peer h1 { margin: 0; font-size: 1.125rem; letter-spacing: -.02em; overflow-wrap: anywhere }
+.peer p { margin: 3px 0 0; font-size: .78rem; color: #616b7a }
+.settings { position: relative }
+.settings summary { list-style: none; cursor: pointer; color: #0059ac; padding: 8px }
+.settings summary::-webkit-details-marker { display: none }
+.settings-panel {
+  position: absolute; right: 0; top: 100%; z-index: 1; min-width: 165px;
+  display: grid; gap: 12px; padding: 14px; background: white;
+  border: 1px solid #e3e8ef; border-radius: 16px; box-shadow: 0 6px 18px #19395920;
+}
+.thread-body { overflow: auto; padding: 14px clamp(14px, 4vw, 26px); background: #fafcff }
+#messages { max-height: none; overflow: visible; margin: 0; gap: 8px }
+#messages .day { justify-self: center; background: transparent; color: #586679; font-size: .78rem; padding: 8px }
+.message { background: #edf1f6; max-width: min(80%, 440px); border-radius: 17px 17px 17px 5px }
+.message.mine { background: #dbeeff; border-radius: 17px 17px 5px 17px }
+.message p { margin: 0; line-height: 1.42 }
+.message time { display: block; text-align: right; color: #46586f; font-size: .7rem; margin-top: 4px }
+.message img { margin: 0; max-height: 260px }
+#send { display: block; padding: 12px clamp(12px, 4vw, 24px); border-color: #e5ebf2 }
+.composer { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 8px; align-items: end }
+.composer textarea { border-radius: 22px; min-height: 42px; max-height: 110px; padding: 9px 14px }
+.attach, .composer button {
+  position: relative; display: grid; place-items: center; height: 42px; width: 42px;
+  border-radius: 50%; padding: 0; font-size: 1.4rem; line-height: 1;
+}
+.attach { color: #0059ac; background: #edf5ff; cursor: pointer }
+.attach input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.attach:focus-within { outline: 3px solid #1681ef; outline-offset: 3px }
+#attachment { margin: 0 0 8px 50px; color: #52627a; font-size: .8rem; overflow-wrap: anywhere }
+
+.composer textarea { resize: none }

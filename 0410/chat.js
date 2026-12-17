@@ -3,6 +3,15 @@ const publicKey = 'sb_publishable_bJ7mmtjzqOMbOBNDhUe4Tg_qvrQAzVB';
 const get = id => document.getElementById(id);
 const status = get('status');
 const list = get('messages');
+const thread = list.parentElement;
+const attachment = get('attachment');
+const photoInput = get('send').elements.photo;
+const time = new Intl.DateTimeFormat('es-CO', { hour: 'numeric', minute: '2-digit' });
+const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long' });
+photoInput.addEventListener('change', () => {
+  attachment.textContent = photoInput.files[0]?.name || '';
+  attachment.hidden = !attachment.textContent;
+});
 let session;
 let profile;
 let polling;
@@ -100,16 +109,31 @@ async function load(older = false) {
     get('older').hidden = rows.length < 12;
   }
   rows.forEach(row => history.set(row.id, row));
-  const bottom = list.scrollHeight - list.scrollTop - list.clientHeight < 100;
-  const oldHeight = list.scrollHeight;
+  const peer = members.find(member => member.id !== profile.id && member.name);
+  get('peer-name').textContent = peer?.name || 'Conversación';
+  get('peer-emoji').textContent = peer?.emoji || '💬';
+  const bottom = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 100;
+  const oldHeight = thread.scrollHeight;
   const fragment = document.createDocumentFragment();
+  let previousDay;
   for (const row of [...history.values()].sort((a, b) => a.id - b.id)) {
     const member = members.find(person => person.id === row.sender);
+    const timestamp = new Date(row.created_at);
+    const day = date.format(timestamp);
+    if (day !== previousDay) {
+      const divider = document.createElement('li');
+      divider.className = 'day';
+      divider.textContent = day;
+      fragment.append(divider);
+      previousDay = day;
+    }
     const item = document.createElement('li');
+    item.className = 'message';
+    item.setAttribute('aria-label', row.sender === profile.id ? 'Tu mensaje' : (member?.name || 'Mensaje recibido'));
     item.classList.toggle('mine', row.sender === profile.id);
-    const meta = document.createElement('small');
-    meta.textContent = [member?.emoji, member?.name, new Date(row.created_at).toLocaleString('es-CO')].filter(Boolean).join(' · ');
-    item.append(meta);
+    const meta = document.createElement('time');
+    meta.dateTime = row.created_at;
+    meta.textContent = time.format(timestamp);
     if (row.body) {
       const paragraph = document.createElement('p');
       paragraph.textContent = row.body;
@@ -121,11 +145,12 @@ async function load(older = false) {
       image.alt = 'Imagen adjunta';
       item.append(image);
     }
+    item.append(meta);
     fragment.append(item);
   }
   list.replaceChildren(fragment);
-  if (older) list.scrollTop += list.scrollHeight - oldHeight;
-  else if (bottom) list.scrollTop = list.scrollHeight;
+  if (older) thread.scrollTop += thread.scrollHeight - oldHeight;
+  else if (bottom) thread.scrollTop = thread.scrollHeight;
 }
 
 async function imageData(file) {
@@ -152,8 +177,9 @@ submit(get('send'), async data => {
   if (!body && !photo) return;
   await rest('chat_messages', 'POST', { body, photo });
   get('send').reset();
+  attachment.hidden = true;
   await load();
-  list.scrollTop = list.scrollHeight;
+  thread.scrollTop = thread.scrollHeight;
 }, 'No se pudo enviar o actualizar. Verifica el chat antes de reenviar. Se admiten imágenes JPG, PNG y WebP.');
 
 get('older').onclick = () => load(true).catch(() => {
