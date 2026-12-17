@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>0410 · Chat privado</title>
+<link rel="stylesheet" href="./chat.css">
+<main>
+<header><a href="/">Alejandro Ortega</a><strong>0410</strong></header>
+<section id="access">
+<h1>Entre dos.</h1>
+<p>Chat privado</p>
+<form id="login"><label>Usuario <select name="slot" required><option value="">Elige tu usuario</option><option>01</option><option>02</option></select></label>
+<label>Contraseña o invitación de primer acceso <input name="secret" type="password" autocomplete="current-password" required maxlength="128"></label>
+<button>Entrar</button></form>
+<form id="activate" hidden><label>Tu nombre <input name="displayName" required maxlength="40" autocomplete="nickname"></label>
+<label>Tu nueva contraseña <input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+<button>Activar mi acceso</button></form>
+</section>
+<section id="chat" hidden>
+<div class="controls"><label>Tu emoji <select id="emoji"><option>🌙</option><option>☀️</option><option>🌿</option><option>✨</option><option>🐈</option><option>🪐</option><option>💜</option><option>🦊</option></select></label><button id="exit" type="button">Salir</button></div>
+<h1>Conversación</h1>
+<button id="older" hidden>Ver mensajes anteriores</button>
+<ol id="messages" aria-label="Mensajes"></ol>
+<form id="send">
+<label>Mensaje <textarea name="body" maxlength="2000" rows="2"></textarea></label>
+<label>Adjuntar imagen <input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button>Enviar</button></form>
+</section>
+<p id="status" role="status"></p>
+</main>
+<script type="module" src="./chat.js"></script>
+</html>
