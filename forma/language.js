@@ -1,0 +1,4 @@
+(()=>{const ok=['es','en','fr','it'];let lang;try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('forma-language')}catch{}
+if(!ok.includes(lang)){const n=(navigator.language||'es').slice(0,2).toLowerCase();lang=ok.includes(n)?n:'en'}
+function set(v){lang=ok.includes(v)?v:'en';document.documentElement.lang=lang;document.querySelectorAll('[data-language]').forEach(e=>e.hidden=e.dataset.language!==lang);document.querySelectorAll('[data-set-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLanguage===lang)));try{localStorage.setItem('forma-language',lang)}catch{}document.querySelectorAll('a[href]').forEach(a=>{if(a.origin===location.origin&&a.pathname.endsWith('.html'))a.search='?lang='+lang})}
+document.querySelectorAll('[data-set-language]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.setLanguage)));set(lang)})();
